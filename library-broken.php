@@ -31,7 +31,7 @@ function displayBook($id, $book) {
 
 
 echo "\n\nWelcome to the Library\n";
-
+$continue = true;
 do {
     echo "\n\n";
     echo "1 - show all books\n";
