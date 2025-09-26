@@ -1,22 +1,24 @@
 <?php
 
-$books = [
-    1 => [
-        'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald',
-        'status' => 'Available'
-    ],
-    2 => [
-        'title' => '1984',
-        'author' => 'George Orwell',
-        'status' => 'Availbale'
-    ],
-    3 => [
-        'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen',
-        'status' => 'Available'
-    ]
-];
+// $books = [
+//     1 => [
+//         'title' => 'The Great Gatsby',
+//         'author' => 'F. Scott Fitzgerald',
+//         'status' => 'Available'
+//     ],
+//     2 => [
+//         'title' => '1984',
+//         'author' => 'George Orwell',
+//         'status' => 'Availbale'
+//     ],
+//     3 => [
+//         'title' => 'Pride and Prejudice',
+//         'author' => 'Jane Austen',
+//         'status' => 'Available'
+//     ]
+// ];
+
+$books = require_once('book.php');
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
@@ -59,8 +61,8 @@ do {
 
     switch ($choice) {
         case 1:
-            foreach ($books as $id => $book) {
-                displayBook($id, $book);
+            foreach ($books as $book) {
+                displayBook($book);
             }
             break;
         case 2:
