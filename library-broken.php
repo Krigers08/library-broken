@@ -3,22 +3,26 @@
 $books = [
     1 => [
         'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald'
+        'author' => 'F. Scott Fitzgerald',
+        'status' => 'Available'
     ],
     2 => [
         'title' => '1984',
-        'author' => 'George Orwell'
+        'author' => 'George Orwell',
+        'status' => 'Availbale'
     ],
     3 => [
         'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen'
+        'author' => 'Jane Austen',
+        'status' => 'Available'
     ]
 ];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter title: ");
-    $books[] = ['title' => $title, 'author' => $author];
+    $status = "Available";
+    $books[] = ['title' => $title, 'author' => $author, 'status' => $status];
 }
 
 function deleteBook(&$books) {
@@ -27,8 +31,18 @@ function deleteBook(&$books) {
 }
 
 function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. " // Status: " . $book['status'] . "\n\n";
 }
+function setStatus(&$books){
+    $status = readline("Enter ID of the item youd want to change status for : ");
+    $what = readline("Is the product available Y/N : ");
+    if ($what == "Y" or $what == "y"){
+        $books[$status['status']] = 'Available';
+    }else{
+        $books[$status['status']] = 'Not Available';
+    }
+}
+
 
 
 echo "\n\nWelcome to the Library\n";
@@ -39,7 +53,8 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - quit\n\n";
+    echo "5 - set status\n";
+    echo "6 - quit\n\n";
     $choice = readline();
 
     switch ($choice) {
@@ -47,7 +62,6 @@ do {
             foreach ($books as $id => $book) {
                 displayBook($id, $book);
             }
-
             break;
         case 2:
             $id = readline("Enter book id: ");
@@ -61,6 +75,9 @@ do {
             deleteBook($books);
             break;
         case 5:
+            setStatus($books);
+            break;
+        case 6:
             echo "Goodbye!\n";
             $continue = false;
             break;
